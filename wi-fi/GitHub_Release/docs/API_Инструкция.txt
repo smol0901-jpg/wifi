@@ -1,0 +1,147 @@
+﻿================================================================================
+        NEURAL_ARCHITECT PREMIUM++ v8.3 - API ИНСТРУКЦИЯ
+================================================================================
+
+📡 ЧТО ТАКОЕ API?
+================================================================================
+API позволяет другим программам получать данные о Wi-Fi без запуска GUI.
+
+Доступные данные:
+  - Текущая Wi-Fi сеть
+  - Качество сигнала (%)
+  - Наличие интернета
+  - Пинг (мс)
+
+
+🐍 ИНТЕГРАЦИЯ С PYTHON
+================================================================================
+
+Способ 1 (простой):
+-----------------------------------------
+import subprocess
+result = subprocess.run(['python', r'C:\project\wi-fi\network_api.py', 'wifi'], capture_output=True, text=True)
+print(f"Wi-Fi: {result.stdout.strip()}")
+
+Способ 2 (полный статус):
+-----------------------------------------
+import subprocess, json
+result = subprocess.run(['python', r'C:\project\wi-fi\network_api.py', 'status'], capture_output=True, text=True)
+status = json.loads(result.stdout)
+print(f"Сеть: {status['wifi']}, Сигнал: {status['signal']}%")
+
+Способ 3 (прямой импорт):
+-----------------------------------------
+import sys
+sys.path.append(r"C:\project\wi-fi")
+from network_watcher_light import NetworkManager, Database
+
+db = Database()
+net = NetworkManager(db)
+print(f"Wi-Fi: {net.get_current_wifi()}")
+print(f"Сигнал: {net.get_signal_quality()}%")
+
+
+🖥️ ИНТЕГРАЦИЯ С POWERSHELL
+================================================================================
+
+Загрузка функций:
+-----------------------------------------
+. "C:\project\wi-fi\NetworkWatcherAPI.ps1"
+
+Использование:
+-----------------------------------------
+Get-CurrentWiFi           # Текущая сеть
+Get-SignalQuality         # Качество сигнала
+Test-Internet             # Проверка интернета (True/False)
+Get-Ping                  # Пинг в мс
+Get-Status                # Полный статус
+
+Однострочник из любой программы:
+-----------------------------------------
+powershell -Command ". 'C:\project\wi-fi\NetworkWatcherAPI.ps1'; Get-CurrentWiFi"
+
+
+💻 ИНТЕГРАЦИЯ С CMD (BAT файл)
+================================================================================
+
+Создайте файл status.bat:
+-----------------------------------------
+@echo off
+powershell -Command ". 'C:\project\wi-fi\NetworkWatcherAPI.ps1'; Get-CurrentWiFi"
+powershell -Command ". 'C:\project\wi-fi\NetworkWatcherAPI.ps1'; Get-SignalQuality"
+pause
+
+
+📊 ИНТЕГРАЦИЯ С EXCEL (VBA)
+================================================================================
+
+Sub GetWiFi()
+    Dim shell As Object
+    Set shell = CreateObject("WScript.Shell")
+    Dim wifi As String
+    wifi = shell.Exec("powershell -Command "". 'C:\project\wi-fi\NetworkWatcherAPI.ps1'; Get-CurrentWiFi""").StdOut.ReadAll
+    Range("A1").Value = wifi
+End Sub
+
+
+🌐 ИНТЕГРАЦИЯ С NODE.JS / ELECTRON
+================================================================================
+
+const { exec } = require('child_process');
+
+function getWiFi() {
+    exec('powershell -Command ". \'C:\\project\\wi-fi\\NetworkWatcherAPI.ps1\'; Get-CurrentWiFi"', 
+        (error, stdout) => console.log(stdout));
+}
+
+getWiFi();
+
+
+📝 ИНТЕГРАЦИЯ С PHP
+================================================================================
+
+<?php
+$wifi = shell_exec('powershell -Command ". \'C:\\project\\wi-fi\\NetworkWatcherAPI.ps1\'; Get-CurrentWiFi"');
+echo "Wi-Fi: $wifi";
+?>
+
+
+🔧 ВОЗМОЖНЫЕ ПРИМЕНЕНИЯ API
+================================================================================
+
+1. Мобильные приложения (через REST API сервер)
+2. Telegram боты (получение статуса по запросу)
+3. Системы мониторинга (Zabbix, Prometheus)
+4. Игровые приложения (проверка подключения)
+5. Умный дом (автоматизация при пропаже сети)
+6. Email уведомления (при проблемах)
+7. Аналитические системы (сбор статистики)
+8. Slack/Discord боты (уведомления)
+
+
+❓ РЕШЕНИЕ ПРОБЛЕМ
+================================================================================
+
+Ошибка: "Не удается загрузить файл"
+Решение: Запустите PowerShell от имени администратора и выполните:
+  Set-ExecutionPolicy RemoteSigned -Scope CurrentUser
+
+Ошибка: "python не распознан"
+Решение: Установите Python или переустановите с добавлением в PATH
+
+Сигнал 0%:
+  Это НЕ ошибка. Значит устройство не подключено к Wi-Fi.
+
+
+📁 ГДЕ ЛЕЖАТ ФАЙЛЫ
+================================================================================
+
+C:\project\wi-fi\
+├── NetworkWatcherAPI.ps1    # PowerShell API
+├── network_api.py           # Python API  
+├── network_watcher_light.py # Основная программа
+└── API_Инструкция.txt       # Этот файл
+
+
+✅ API ГОТОВ К ИСПОЛЬЗОВАНИЮ!
+================================================================================

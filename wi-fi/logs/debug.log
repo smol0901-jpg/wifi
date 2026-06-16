@@ -1,0 +1,54 @@
+2026-05-22 06:33:13,530 - INFO - === ПРОГРАММА ЗАПУЩЕНА ===
+2026-05-22 06:33:13,740 - INFO - === НАЧАЛО ЗАПУСКА ===
+2026-05-22 06:33:13,740 - INFO - Создание главного окна...
+2026-05-22 06:33:13,740 - INFO - Инициализация базы данных...
+2026-05-22 06:33:13,760 - INFO - База данных инициализирована
+2026-05-22 06:33:40,160 - ERROR - КРИТИЧЕСКАЯ ОШИБКА: no such column: icon
+2026-05-22 06:33:40,166 - ERROR - Traceback (most recent call last):
+  File "C:\project\wi-fi\network_watcher_master.py", line 1166, in <module>
+    app = NetworkWatcherMaster()
+  File "C:\project\wi-fi\network_watcher_master.py", line 519, in __init__
+    self.create_ui()
+    ~~~~~~~~~~~~~~^^
+  File "C:\project\wi-fi\network_watcher_master.py", line 571, in create_ui
+    self.create_conditions_tab(notebook)
+    ~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^
+  File "C:\project\wi-fi\network_watcher_master.py", line 667, in create_conditions_tab
+    self.update_conditions()
+    ~~~~~~~~~~~~~~~~~~~~~~^^
+  File "C:\project\wi-fi\network_watcher_master.py", line 775, in update_conditions
+    for cond in self.db.get_conditions():
+                ~~~~~~~~~~~~~~~~~~~~~~^^
+  File "C:\project\wi-fi\network_watcher_master.py", line 258, in get_conditions
+    cursor.execute('SELECT id, name, condition_type, operator, value, action, enabled, trigger_count, icon FROM conditions')
+    ~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+sqlite3.OperationalError: no such column: icon
+
+2026-05-22 07:40:37,307 - ERROR - run_hidden error: Command '['netsh', 'wlan', 'show', 'interfaces']' timed out after 5 seconds
+2026-05-22 08:30:31,964 - ERROR - run_hidden error: Command '['netsh', 'wlan', 'show', 'interfaces']' timed out after 5 seconds
+2026-05-22 10:37:16,596 - INFO - === ПРОГРАММА ЗАПУЩЕНА ===
+2026-05-22 10:37:16,718 - INFO - === НАЧАЛО ЗАПУСКА ===
+2026-05-22 10:37:16,718 - INFO - Создание главного окна...
+2026-05-22 10:37:16,718 - INFO - Инициализация базы данных...
+2026-05-22 10:37:16,723 - INFO - База данных инициализирована
+2026-05-22 10:37:19,416 - ERROR - КРИТИЧЕСКАЯ ОШИБКА: no such column: icon
+2026-05-22 10:37:19,422 - ERROR - Traceback (most recent call last):
+  File "C:\project\wi-fi\network_watcher_master.py", line 1166, in <module>
+    app = NetworkWatcherMaster()
+  File "C:\project\wi-fi\network_watcher_master.py", line 519, in __init__
+    self.create_ui()
+    ~~~~~~~~~~~~~~^^
+  File "C:\project\wi-fi\network_watcher_master.py", line 571, in create_ui
+    self.create_conditions_tab(notebook)
+    ~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^
+  File "C:\project\wi-fi\network_watcher_master.py", line 667, in create_conditions_tab
+    self.update_conditions()
+    ~~~~~~~~~~~~~~~~~~~~~~^^
+  File "C:\project\wi-fi\network_watcher_master.py", line 775, in update_conditions
+    for cond in self.db.get_conditions():
+                ~~~~~~~~~~~~~~~~~~~~~~^^
+  File "C:\project\wi-fi\network_watcher_master.py", line 258, in get_conditions
+    cursor.execute('SELECT id, name, condition_type, operator, value, action, enabled, trigger_count, icon FROM conditions')
+    ~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+sqlite3.OperationalError: no such column: icon
+
